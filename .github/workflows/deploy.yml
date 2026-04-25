@@ -1,0 +1,23 @@
+name: Deploy Python API
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Restart Python API
+      run: |
+        echo "Parando a API antiga (se houver)..."
+        pkill -f "python3 app.py" || true
+        
+        echo "Iniciando a nova API..."
+        nohup python3 app.py > app.log 2>&1 &
+        
+        echo "API reiniciada com sucesso!"
