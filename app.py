@@ -7,7 +7,7 @@ class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header('Content-type', 'application/json')
             self.end_headers()
-            response = {'message': 'Hello World'}
+            response = {'message': 'Hello NEW World'}
             self.wfile.write(json.dumps(response).encode('utf-8'))
         elif self.path == '/api/hello':
             self.send_response(200)
