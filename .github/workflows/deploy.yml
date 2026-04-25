@@ -15,9 +15,9 @@ jobs:
     - name: Restart Python API
       run: |
         echo "Parando a API antiga (se houver)..."
-        pkill -f "python3 app.py" || true
+        pkill -f "python3 -u app.py" || pkill -f "python3 app.py" || true
         
         echo "Iniciando a nova API..."
-        nohup python3 app.py > app.log 2>&1 &
+        RUNNER_TRACKING_ID="" nohup python3 -u app.py > app.log 2>&1 &
         
         echo "API reiniciada com sucesso!"
